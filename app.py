@@ -33,10 +33,12 @@ def save_tournaments(tournaments):
 def home():
     tournaments = list(enumerate(load_tournaments()))[::-1]
     total_score = sum(tournament["score"] for _, tournament in tournaments)
+    average_score = total_score / len(tournaments) if tournaments else 0
     return render_template(
         "index.html",
         tournaments=tournaments,
         total_score=total_score,
+        average_score=average_score,
     )
 
 
