@@ -1,79 +1,77 @@
-# Golf Tournament Tracker
 
-A lightweight web app for keeping a personal record of golf tournaments. Add tournament names and scores, review your round history, see your combined score, and remove entries you no longer need.
+# Golf Performance & Tournament Tracker
 
-## Features
+A web application designed for competitive golfers to record golf rounds, track tournament results, and analyze their performance over time. The goal is to provide golfers with a simple platform to monitor scoring trends, review previous rounds, and identify areas for improvement.
 
-- Record a tournament name and whole-number score from 1 to 300.
-- Automatically save the date the entry is added.
-- Display the newest tournaments first.
-- Calculate the combined score of all saved tournaments.
-- Delete individual tournaments from the list.
-- Save entries locally between app restarts.
-- Use a responsive layout on desktop and mobile screens.
+## Project Goals
+
+- Create a centralized platform for golf performance tracking.
+- Allow golfers to record and review tournament results.
+- Calculate scoring averages and other performance statistics.
+- Visualize performance trends over time.
+
+## Planned Features
+
+- **User Management:** Account registration, login, and golfer profiles.
+- **Round Tracking:** Record golf rounds and tournament results.
+- **Performance Analytics:** Calculate scoring averages and track golf statistics.
+- **Performance Dashboard:** Review previous rounds and visualize performance trends.
 
 ## Technologies
 
-- **Python** runs the application logic.
-- **Flask** handles web requests and serves the pages.
-- **HTML and Jinja templates** provide the form and tournament list.
-- **CSS** styles the responsive interface.
-- **JSON** stores tournament data locally.
+- **Python and Flask:** Backend application logic and web requests.
+- **HTML and Jinja:** Frontend page structure and templates.
+- **CSS:** Responsive user interface.
+- **SQLite / JSON:** Data storage, depending on implementation stage.
+- **Docker:** Application containerization.
+- **GitHub Actions:** Automated testing and CI/CD.
+- **Google Cloud Platform:** Planned cloud deployment.
 
-## Requirements
+## AI Integration Strategy
+
+AI tools will support development through code generation, debugging, documentation, and code reviews. GitHub Copilot will assist with coding, while ChatGPT will help with architecture, troubleshooting, and development planning.
+
+## Project Management
+
+- [Jira Project](https://bmc-team-yykhhx9v.atlassian.net/jira/software/projects/GPT/summary)
+- [Confluence Project Documentation](https://golfperformancetracker.atlassian.net/wiki/external/OGQ0YzZkNmU1MzY4NGE0MWE0MWM0NWYyODRkODlkM2Y)
+
+## Installation and Run
+
+### Requirements
 
 - Python 3.10 or newer
-- `pip`, included with most Python installations
+- pip
 
-## Installation and run
+### Clone the Repository
 
-Open PowerShell in the project folder. Create a virtual environment, activate it, install Flask, and start the app:
+```bash
+git clone https://github.com/Alexnordstroem/Golf-tournament-tracker.git
+cd Golf-tournament-tracker
+```
+
+### Create and Activate a Virtual Environment
 
 ```powershell
 py -m venv .venv
 .venv\Scripts\Activate.ps1
+```
+
+### Install Dependencies and Start the Application
+
+```powershell
 py -m pip install -r requirements.txt
 py app.py
 ```
 
-If PowerShell prevents virtual environment activation, skip the activation command and use the environment's Python directly:
+Open http://127.0.0.1:5000 in your browser.
 
-```powershell
-py -m venv .venv
-.venv\Scripts\python -m pip install -r requirements.txt
-.venv\Scripts\python app.py
-```
+## Current Development Status
 
-When the server starts, visit <http://127.0.0.1:5000> in your browser. To stop it, focus the terminal and press `Ctrl+C`.
+The initial application supports tournament entry, score validation, tournament history, combined score calculations, and local JSON storage.
 
-## How to use
-
-1. Enter a tournament name.
-2. Enter your final score as a whole number between 1 and 300.
-3. Select **Add to tournament list**. The saved entry appears in the history with the date it was recorded.
-4. Review the saved tournament count and combined total strokes above the list. Both update when entries change.
-5. Select **Delete** beside a tournament to remove it.
-
-## Project files
-
-```text
-app.py                  Flask routes, score validation, and JSON storage
-templates/index.html    Page structure and dynamic tournament list
-static/style.css        Colors, layout, and responsive styling
-requirements.txt        Python package dependencies
-data/tournaments.json   Tournament data, created when the first entry is saved
-```
-
-The `data/tournaments.json` file is stored on your computer and excluded from Git. Keep a copy of it if you want to back up your tournament history.
-
-## Notes
-
-This app uses Flask's built-in development server for local use. It is intended for a personal tracker, not for deployment as a public production website.
-
-## Screenshot
-
-![Golf Tournament Tracker](screenshots/app.png
+Additional features, including user accounts, expanded performance statistics, and a performance dashboard, are planned for future development.
 
 ## What I Learned
 
-Building this project helped me practice developing a web application using Python and Flask. I learned how to handle user input, validate tournament scores, and save tournament data in a JSON file. I also gained experience using HTML templates and CSS to create a user interface. This project helped me understand how the different parts of a web application work together, from processing user input to displaying saved information.
+This project provides practical experience with Python, Flask, web development, data storage, software project management, and AI-assisted development. It also demonstrates how software engineering concepts can be applied to sports performance analysis.
